@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>Yo. Dot — Beagle Boyz Entertainment</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b0b0c;
+    --bg2:#131315;
+    --panel:#17171a;
+    --ink:#f5f1e6;
+    --ink-dim:#c9c2b2;
+    --ink-faint:#9a937f;
+    --gold:#e3b52c;
+    --gold-deep:#b8891a;
+    --gold-soft:#f0cd62;
+    --line:#2c2c30;
+    --frame:#c9a227;
+    --red:#c8402a;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Archivo",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  button,[role="button"]{min-height:2.25rem}
+  img{display:block;max-width:100%}
+  a{color:var(--gold)}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+  /* ---------- top strip ---------- */
+  .topstrip{border-bottom:1px solid var(--line);background:var(--bg2)}
+  .topstrip .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:10px;padding-bottom:10px}
+  .topstrip .label{font-family:"Barlow Condensed",sans-serif;font-weight:600;letter-spacing:.18em;text-transform:uppercase;font-size:.85rem;color:var(--ink-dim)}
+  .topstrip .label b{color:var(--gold);font-weight:700}
+  .topstrip nav{display:flex;gap:4px;flex-wrap:wrap}
+  .topstrip nav a{color:var(--ink-dim);text-decoration:none;font-size:.85rem;font-weight:600;padding:10px 12px;border-radius:6px}
+  .topstrip nav a:hover{color:var(--gold);background:var(--panel)}
+
+  /* ---------- hero ---------- */
+  .hero{padding:44px 0 0;text-align:center}
+  .wordmark{width:min(430px,82vw);margin:0 auto 10px;border-radius:8px}
+  .kicker{font-family:"Barlow Condensed",sans-serif;letter-spacing:.34em;text-transform:uppercase;color:var(--gold);font-weight:600;font-size:.95rem;margin:18px 0 6px}
+  h1{font-family:"Barlow Condensed",sans-serif;font-weight:700;text-transform:uppercase;line-height:.92;margin:0;font-size:clamp(4.2rem,14vw,9.5rem);letter-spacing:.01em}
+  h1 .dot{color:var(--gold)}
+  .bars{font-family:"Barlow Condensed",sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.42em;font-size:clamp(1.1rem,3.4vw,1.7rem);color:var(--ink);margin-top:10px}
+  .bars span{color:var(--gold)}
+  .route{display:flex;align-items:center;justify-content:center;gap:14px;margin:26px auto 0;flex-wrap:wrap;font-family:"Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.14em;font-weight:600;font-size:clamp(1rem,2.6vw,1.3rem)}
+  .route .city{border:1px solid var(--frame);padding:8px 18px;border-radius:999px;color:var(--ink)}
+  .route .arrow{color:var(--gold);font-size:1.4em;line-height:1}
+  .hero-sub{max-width:640px;margin:22px auto 0;color:var(--ink-dim);font-size:1.05rem;line-height:1.65}
+  .hero-sub strong{color:var(--ink)}
+  .soon{display:inline-block;margin-top:22px;background:var(--gold);color:#141310;font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:.82rem;padding:12px 22px;border-radius:4px}
+  .hero-img{margin:38px auto 0;border:3px solid var(--frame);border-radius:10px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+  .hero-img img{width:100%;height:auto}
+  .hero-cap{color:var(--ink-faint);font-size:.85rem;margin:12px auto 0;max-width:640px;line-height:1.5}
+
+  /* ---------- sections ---------- */
+  section{padding:64px 0 8px}
+  .sec-head{display:flex;align-items:baseline;gap:16px;border-bottom:2px solid var(--frame);padding-bottom:10px;margin-bottom:28px;flex-wrap:wrap}
+  .sec-head h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;text-transform:uppercase;font-size:clamp(2rem,5.5vw,3rem);margin:0;line-height:1;letter-spacing:.02em}
+  .sec-head .tag{margin-left:auto;font-family:"Barlow Condensed",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:600;font-size:.9rem}
+  .story{max-width:760px;font-size:1.08rem;line-height:1.8;color:var(--ink-dim)}
+  .story p{margin:0 0 20px}
+  .story strong{color:var(--ink)}
+  .story .lede{font-size:1.22rem;color:var(--ink);line-height:1.65}
+  .byline{font-family:"Barlow Condensed",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-faint);font-size:.85rem;font-weight:600}
+  blockquote{margin:34px 0;padding:26px 28px;border-left:4px solid var(--gold);background:var(--panel);border-radius:0 10px 10px 0}
+  blockquote p{font-family:"Barlow Condensed",sans-serif;font-size:clamp(1.5rem,4vw,2.1rem);font-weight:600;line-height:1.25;margin:0;text-transform:uppercase;letter-spacing:.02em}
+  blockquote cite{display:block;margin-top:12px;font-style:normal;font-family:"Archivo",sans-serif;font-size:.9rem;color:var(--ink-faint);letter-spacing:.06em;text-transform:none}
+
+  .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:34px}
+  .fact{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:8px;padding:18px 16px}
+  .fact .k{font-family:"Barlow Condensed",sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-faint);font-size:.78rem;font-weight:600}
+  .fact .v{font-family:"Barlow Condensed",sans-serif;font-weight:700;text-transform:uppercase;font-size:1.35rem;line-height:1.15;margin-top:6px}
+
+  /* ---------- covers ---------- */
+  .covers{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;max-width:780px;margin:0 auto}
+  .cover-card{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;text-align:left;padding:0;cursor:pointer;color:var(--ink);font-family:inherit;width:100%}
+  .cover-card .frame{border-bottom:3px solid var(--frame)}
+  .cover-card img{width:100%;aspect-ratio:1/1;object-fit:cover}
+  .cover-card .meta{padding:16px 18px 20px}
+  .cover-card .vol{font-family:"Barlow Condensed",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:600;font-size:.82rem}
+  .cover-card h3{font-family:"Barlow Condensed",sans-serif;font-weight:700;text-transform:uppercase;font-size:1.55rem;margin:4px 0 6px;line-height:1.05}
+  .cover-card p{margin:0;color:var(--ink-dim);font-size:.93rem;line-height:1.55}
+  .cover-card .view{display:inline-block;margin-top:12px;font-weight:700;font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+  .cover-card:hover,.cover-card:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+  /* ---------- family ---------- */
+  .family{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:stretch}
+  figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  figure .frame{border-bottom:3px solid var(--frame)}
+  figure img{width:100%;height:100%;object-fit:cover}
+  figure.tall img{aspect-ratio:3/4}
+  figure.wide img{aspect-ratio:4/3.4}
+  figcaption{padding:14px 18px 18px;color:var(--ink-dim);font-size:.93rem;line-height:1.55}
+  figcaption b{color:var(--ink)}
+
+  /* ---------- card + coming soon ---------- */
+  .split{display:grid;grid-template-columns:1.15fr .85fr;gap:20px;align-items:stretch}
+  .cardbox{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .cardbox img{width:100%;height:auto}
+  .cardbox .meta{padding:16px 20px 20px}
+  .cardbox h3,.soonbox h3{font-family:"Barlow Condensed",sans-serif;font-weight:700;text-transform:uppercase;font-size:1.6rem;margin:0 0 8px;line-height:1.05}
+  .cardbox p,.soonbox p{color:var(--ink-dim);line-height:1.6;margin:0;font-size:.97rem}
+  .soonbox{background:#101010;border:2px solid var(--frame);border-radius:12px;padding:28px;display:flex;flex-direction:column;justify-content:center}
+  .soonbox .big{font-family:"Barlow Condensed",sans-serif;font-weight:700;text-transform:uppercase;font-size:clamp(2rem,5vw,2.9rem);line-height:1;color:var(--gold);margin:6px 0 12px}
+  .soonbox .status{margin-top:18px;border-top:1px solid #333;padding-top:16px;display:grid;gap:8px;font-size:.95rem}
+  .soonbox .status div{display:flex;justify-content:space-between;gap:12px}
+  .soonbox .status span:first-child{color:#9a937f;letter-spacing:.08em;text-transform:uppercase;font-size:.78rem;font-weight:700;padding-top:2px}
+  .soonbox .status span:last-child{font-weight:700;text-align:right}
+
+  /* ---------- vol 10 preview player ---------- */
+  .preview{display:grid;grid-template-columns:minmax(0,420px) 1fr;gap:24px;align-items:start}
+  .preview-cover{position:relative;border:3px solid var(--frame);border-radius:10px;overflow:hidden;background:#000;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+  .preview-cover img{width:100%;height:auto}
+  .preview-banner{position:absolute;top:0;left:0;right:0;background:rgba(5,4,0,.93);border-bottom:2px solid var(--frame);text-align:center;padding:12px 10px 10px;z-index:2}
+  .preview-banner .lt{display:block;font-family:"Barlow Condensed",sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--gold-soft);font-size:clamp(1.3rem,4.5vw,1.9rem);line-height:1}
+  .preview-banner .vol{display:block;margin-top:4px;font-weight:700;letter-spacing:.38em;text-transform:uppercase;font-size:.72rem;color:var(--ink)}
+  .preview-badge{position:absolute;left:12px;bottom:12px;z-index:2;background:var(--gold);color:#141310;font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:.72rem;padding:8px 12px;border-radius:4px}
+  .player{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px}
+  .player .series{font-family:"Barlow Condensed",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:600;font-size:.85rem}
+  .player h3{font-family:"Barlow Condensed",sans-serif;font-weight:700;text-transform:uppercase;font-size:clamp(2.2rem,5vw,3.2rem);line-height:1;margin:6px 0 4px}
+  .player .artists{font-size:1.05rem;color:var(--ink);margin:0}
+  .player .artists span{color:var(--gold)}
+  .player .route-line{color:var(--ink-faint);font-size:.9rem;letter-spacing:.06em;margin:8px 0 0;text-transform:uppercase;font-weight:600}
+  .player-row{display:flex;align-items:center;gap:16px;margin-top:20px}
+  #playBtn{flex:0 0 auto;width:68px;height:68px;border-radius:50%;border:2px solid var(--gold-soft);background:var(--gold);color:#171106;cursor:pointer;display:grid;place-items:center;padding:0}
+  #playBtn:focus-visible{outline:3px solid var(--gold-soft);outline-offset:3px}
+  #playBtn svg{width:28px;height:28px;fill:currentColor}
+  .track-meta{min-width:0}
+  .track-title{font-family:"Barlow Condensed",sans-serif;font-weight:700;text-transform:uppercase;font-size:1.35rem;margin:0;line-height:1.1}
+  .track-sub{color:var(--ink-dim);font-size:.9rem;margin:4px 0 0;line-height:1.45}
+  .times{display:flex;justify-content:space-between;font-size:.82rem;color:var(--ink-faint);margin:16px 0 4px;font-variant-numeric:tabular-nums;font-weight:600}
+  input[type="range"]{width:100%;height:36px;margin:0;accent-color:var(--gold);background:transparent;cursor:pointer}
+  .player-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+  a.btn{display:inline-flex;align-items:center;gap:8px;font-size:.9rem;font-weight:700;text-decoration:none;padding:10px 16px;border:1px solid var(--gold);color:var(--gold-soft);background:#1d1a10;border-radius:8px;min-height:2.75rem}
+  a.btn:hover{background:#2a2413}
+  .player-note{color:var(--ink-dim);font-size:.93rem;line-height:1.6;margin:16px 0 0}
+  .player-note strong{color:var(--ink)}
+  .preview-credits{margin-top:18px;border-top:1px solid var(--line);padding-top:14px;display:grid;gap:8px;font-size:.93rem}
+  .preview-credits div{display:flex;justify-content:space-between;gap:12px}
+  .preview-credits span:first-child{color:var(--ink-faint);letter-spacing:.08em;text-transform:uppercase;font-size:.76rem;font-weight:700;padding-top:2px}
+  .preview-credits span:last-child{font-weight:700;text-align:right}
+
+  /* ---------- footer ---------- */
+  footer{margin-top:72px;border-top:1px solid var(--line);background:var(--bg2);padding:40px 0 48px;text-align:center}
+  footer .wordmark{width:min(300px,70vw)}
+  footer p{color:var(--ink-faint);font-size:.9rem;line-height:1.7;margin:14px auto 0;max-width:520px}
+  footer .fine{font-family:"Barlow Condensed",sans-serif;letter-spacing:.22em;text-transform:uppercase;font-size:.8rem;color:var(--ink-dim);margin-top:20px}
+
+  /* ---------- lightbox ---------- */
+  dialog{border:none;padding:0;background:transparent;max-width:min(92vw,760px);width:100%}
+  dialog::backdrop{background:rgba(0,0,0,.88)}
+  .lb{background:#101010;border:2px solid var(--frame);border-radius:12px;overflow:hidden;color:#f5f1e6}
+  .lb img{width:100%;max-height:72vh;object-fit:contain;background:#000}
+  .lb .bar{display:flex;align-items:center;gap:10px;padding:12px 14px;flex-wrap:wrap}
+  .lb .bar .t{font-family:"Barlow Condensed",sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:1.15rem;margin-right:auto;line-height:1.1;flex:1 1 140px}
+  .lb button{background:#1d1d1f;color:#f5f1e6;border:1px solid #3a3a3e;border-radius:8px;padding:10px 16px;font-weight:700;cursor:pointer;font-family:inherit;font-size:.9rem}
+  .lb button:hover{border-color:var(--gold);color:var(--gold)}
+
+  @media (max-width:820px){
+    .covers{grid-template-columns:1fr}
+    .preview{grid-template-columns:1fr}
+    .family,.split{grid-template-columns:1fr}
+    .facts{grid-template-columns:1fr 1fr}
+    section{padding-top:48px}
+    .topstrip nav a{padding:10px 8px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+
+<div class="topstrip">
+  <div class="wrap">
+    <div class="label"><b>Beagle Boyz</b> Entertainment</div>
+    <nav aria-label="Page sections">
+      <a href="https://robvillin.github.io/lost-tapes/">← The Lost Tapes Play Page</a>
+      <a href="https://robvillin.github.io/beagle-boyz-hq/">Beagle Boyz HQ</a>
+      <a href="#preview">Vol. 10 Preview</a>
+      <a href="#story">The Story</a>
+      <a href="#covers">The Covers</a>
+      <a href="#stage">On Stage</a>
+      <a href="#family">Family</a>
+      <a href="#card">The $1 Card</a>
+    </nav>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <img class="wordmark" src="assets/wordmark.webp" alt="Beagle Boyz Entertainment wordmark — gold graffiti letters with a crown, founded by Rob Villin" />
+    <p class="kicker">The Newest Signing &nbsp;·&nbsp; The First Signing</p>
+    <h1>Yo<span class="dot">.</span> Dot</h1>
+    <div class="bars">BaR<span>$</span></div>
+    <div class="route" aria-label="From Milwaukee to Vegas">
+      <span class="city">Milwaukee</span>
+      <span class="arrow" aria-hidden="true">→</span>
+      <span class="city">Las Vegas</span>
+    </div>
+    <p class="hero-sub">Milwaukee's underground battle-rap standout is coming home to the family label. <strong>Yo. Dot BaR$</strong> — first cousin to founder Rob Villin, and the first artist signed to <strong>Beagle Boyz Entertainment</strong>.</p>
+    <span class="soon">Now Previewing · The Lost Tapes Vol. 10</span>
+    <div class="hero-img">
+      <img src="assets/combined.jpg" alt="Yo. Dot's two covers side by side — Volume One watercolor cover on the left, and the Volume Two wrapped-Tahoe promo cover in front of the Welcome to Las Vegas sign on the right, with From Milwaukee to Vegas in gold letters across the middle" />
+    </div>
+    <p class="hero-cap">The double cover: Volume One on the left, the wrapped-Tahoe Volume Two promo on the right — the same picture that runs in his section of the Lost Tapes play page and on his signing page in the magazine.</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section id="preview">
+    <div class="sec-head">
+      <h2>Volume 10 — Preview</h2>
+      <span class="tag">The Lost Tapes · Press Play</span>
+    </div>
+    <div class="preview">
+      <div class="preview-cover">
+        <div class="preview-banner" aria-hidden="true">
+          <span class="lt">The Lost Tapes</span>
+          <span class="vol">Vol. 10</span>
+        </div>
+        <img src="assets/vol10-cover.webp" alt="The Lost Tapes Vol. 10 cover — 4 Tha Ride: Yo. Dot BaR$ on the left in a red beanie and Rob T.M.F. Villin on the right, both iced out under the Beagle Boyz gold graffiti, Milwaukee 2 Vegas across the bottom" />
+        <span class="preview-badge">Preview</span>
+      </div>
+      <div class="player">
+        <span class="series">The Lost Tapes · Vol. 10</span>
+        <h3>4 Tha Ride</h3>
+        <p class="artists">Yo Dot BaR$ <span>&amp;</span> Rob T.M.F. Villin</p>
+        <p class="route-line">Milwaukee 2 Vegas · NY · ATL · MKE · CHI · MS · TX · LV · CA</p>
+        <div class="player-row">
+          <button id="playBtn" type="button" aria-label="Play 4 Tha Ride">
+            <svg id="playIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>
+            <svg id="pauseIcon" viewBox="0 0 24 24" aria-hidden="true" style="display:none"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+          </button>
+          <div class="track-meta">
+            <p class="track-title">4 Tha Ride — Preview</p>
+            <p class="track-sub">The first Yo. Dot record on the label — the series' first volume built around him, with Rob on it. Remixed version: cleaned, vocal-forward, mastered.</p>
+          </div>
+        </div>
+        <div class="times"><span id="cur">0:00</span><span id="dur">2:40</span></div>
+        <input id="seek" type="range" min="0" max="1000" value="0" step="1" aria-label="Seek through 4 Tha Ride" />
+        <div class="player-actions">
+          <a class="btn" href="assets/vol10-4-tha-ride-remix.mp3" download="The-Lost-Tapes-Vol-10-4-Tha-Ride-Yo-Dot-Rob-Villin-REMIX.mp3">⬇ Download the remix</a>
+        </div>
+        <audio id="audio" src="assets/vol10-4-tha-ride-remix.mp3" preload="metadata"></audio>
+        <p class="player-note"><strong>The preview is live.</strong> Volume 10 is here early — press play and ride with it. This is the finished remix, not the raw mix.</p>
+        <div class="preview-credits">
+          <div><span>Series</span><span>The Lost Tapes — Vol. 10</span></div>
+          <div><span>Song</span><span>4 Tha Ride</span></div>
+          <div><span>Artists</span><span>Yo Dot BaR$ &amp; Rob T.M.F. Villin</span></div>
+          <div><span>Runtime</span><span>2:40 · Remix</span></div>
+          <div><span>Label</span><span>Beagle Boyz Entertainment</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="story">
+    <div class="sec-head">
+      <h2>The Story</h2>
+      <span class="tag">American Black News Weekly</span>
+    </div>
+    <div class="story">
+      <p class="lede">Every label has a first signing. Beagle Boyz Entertainment's first signing didn't come from a demo pile or a bidding war — he came from the family.</p>
+      <p><strong>Yo. Dot</strong> — styled <strong>Yo. Dot BaR$</strong>, because the bars are the business — built his name the hard way: Milwaukee's underground battle-rap circuit, where there is no studio magic to hide behind. You stand in front of a crowd that came to see somebody get out-rapped, and you either hold your ground or you go home quiet. Yo. Dot held his ground. Around Milwaukee he is known — an elite battle rapper with a real name in the local scene, respected in rooms where respect has to be earned out loud, in real time.</p>
+      <p>What he never had was the machine behind him to carry that name past the city line. That's where family steps in. Yo. Dot is the <strong>first cousin</strong> of Beagle Boyz founder <strong>Rob Villin</strong> — son of Rob's mother's youngest brother, raised on the same bloodline, his father a military man. When Rob built Beagle Boyz Entertainment in Las Vegas, there was never a question about who the first call would go to.</p>
+    </div>
+    <blockquote>
+      <p>“Built through blood. It ain't just any artist I'm signing — this means something.”</p>
+      <cite>— Rob Villin, founder, Beagle Boyz Entertainment</cite>
+    </blockquote>
+    <div class="story">
+      <p>And now the record is here. <strong>“4 Tha Ride”</strong> — Yo. Dot with Rob Villin on it — is official as <strong>The Lost Tapes Vol. 10</strong>, the tenth volume in the series and the first one built around Yo. Dot. It's up top on this page right now as a playable preview: the cleaned, mastered remix, Milwaukee 2 Vegas, ready to ride.</p>
+      <p class="byline">Yo. Dot BaR$ · The Lost Tapes Vol. 10 · Preview Live Now</p>
+    </div>
+    <div class="facts">
+      <div class="fact"><div class="k">Artist</div><div class="v">Yo. Dot BaR$</div></div>
+      <div class="fact"><div class="k">Hometown</div><div class="v">Milwaukee</div></div>
+      <div class="fact"><div class="k">Known For</div><div class="v">Battle Rap</div></div>
+      <div class="fact"><div class="k">Label</div><div class="v">Beagle Boyz Ent.</div></div>
+    </div>
+  </section>
+
+  <section id="covers">
+    <div class="sec-head">
+      <h2>The Covers</h2>
+      <span class="tag">Tap a cover to view it full size</span>
+    </div>
+    <div class="covers">
+      <button class="cover-card" data-full="assets/vol1.webp" data-title="Volume One — From Milwaukee to Vegas">
+        <span class="frame"><img src="assets/vol1.webp" alt="Volume One cover — watercolor painting of Yo. Dot in a black tracksuit sitting on outdoor steps, with Yo. Dot BaR$ and From Milwaukee to Vegas in dripping gold graffiti letters" /></span>
+        <span class="meta">
+          <span class="vol">Volume One</span>
+          <h3>From Milwaukee to Vegas</h3>
+          <p>The first cover. Yo. Dot on the steps back home, painted in watercolor — the cover held for his first song on the label, title set in the Beagle Boyz writing.</p>
+          <span class="view">View cover →</span>
+        </span>
+      </button>
+      <button class="cover-card" data-full="assets/promo-wrap.webp" data-title="Volume Two — The Wrapped Tahoe Promo (Rob's pick)">
+        <span class="frame"><img src="assets/promo-wrap.webp" alt="Promotional cover — Yo. Dot standing in front of a black Tahoe wrapped in gold-splatter art carrying Yo Dot BaR$, the Beagle Boyz Entertainment logo and Milwaukee to Vegas on its side" /></span>
+        <span class="meta">
+          <span class="vol">Promo · Rob's Pick</span>
+          <h3>The Wrapped Tahoe</h3>
+          <p>The arrival — the promotional version Rob picked, with the Tahoe wrapped in the cover's own art. Look at the truck: gold splatter, his name, the label logo and “Milwaukee to Vegas” down the side, Yo. Dot in front with his face showing.</p>
+          <span class="view">View cover →</span>
+        </span>
+      </button>
+    </div>
+  </section>
+
+  <section id="stage">
+    <div class="sec-head">
+      <h2>On Stage</h2>
+      <span class="tag">Summerfest · Milwaukee</span>
+    </div>
+    <p class="lede">Before the signing, the stage work was already done. Yo. Dot played Summerfest in 2013 with Fresh Cut Collective, then came back in 2014 to open for Ludacris on the Miller Oasis stage. Watch both runs right here — every clip opens with the Beagle Boyz Entertainment logo.</p>
+    <h3 style="margin:1.4rem 0 .4rem">Summerfest 2013</h3>
+    <video controls playsinline preload="none" style="width:100%;border-radius:10px;background:#000" poster="https://robvillin.github.io/lost-tapes/assets/yo-dot-summerfest-2013-poster.jpg" src="https://robvillin.github.io/lost-tapes/assets/yo-dot-summerfest-2013.mp4" aria-label="Yo. Dot performing live at Summerfest 2013"></video>
+    <h3 style="margin:1.4rem 0 .4rem">Summerfest 2014 — Opening for Ludacris (Part 1 of 3)</h3>
+    <video controls playsinline preload="none" style="width:100%;border-radius:10px;background:#000" poster="https://robvillin.github.io/lost-tapes/assets/yo-dot-summerfest-2014-poster.jpg" src="https://robvillin.github.io/lost-tapes/assets/yo-dot-summerfest-2014-part1.mp4" aria-label="Yo. Dot opening for Ludacris at Summerfest 2014, part 1"></video>
+    <h3 style="margin:1.4rem 0 .4rem">Part 2 of 3</h3>
+    <video controls playsinline preload="none" style="width:100%;border-radius:10px;background:#000" poster="https://robvillin.github.io/lost-tapes/assets/yo-dot-summerfest-2014-part2-poster.jpg" src="https://robvillin.github.io/lost-tapes/assets/yo-dot-summerfest-2014-part2.mp4" aria-label="Yo. Dot opening for Ludacris at Summerfest 2014, part 2"></video>
+    <h3 style="margin:1.4rem 0 .4rem">Part 3 of 3</h3>
+    <video controls playsinline preload="none" style="width:100%;border-radius:10px;background:#000" poster="https://robvillin.github.io/lost-tapes/assets/yo-dot-summerfest-2014-part3-poster.jpg" src="https://robvillin.github.io/lost-tapes/assets/yo-dot-summerfest-2014-part3.mp4" aria-label="Yo. Dot opening for Ludacris at Summerfest 2014, part 3"></video>
+  </section>
+
+  <section id="family">
+    <div class="sec-head">
+      <h2>Built Through Blood</h2>
+      <span class="tag">Family First</span>
+    </div>
+    <div class="family">
+      <figure class="tall">
+        <div class="frame"><img src="assets/photo.jpg" alt="Yo. Dot sitting on outdoor steps in Milwaukee in a black tracksuit and glasses, looking out over the neighborhood" /></div>
+        <figcaption><b>Where it started.</b> The original photo behind the Volume One cover — Yo. Dot on the steps in Milwaukee, before the watercolor, before Vegas.</figcaption>
+      </figure>
+      <figure class="wide">
+        <div class="frame"><img src="assets/unc-bobo-live.jpg" alt="Screenshot from an Unc BoBo Facebook live — Yo. Dot on the left in a red beanie, and Rob Villin (Bubba) on the right in a blue hoodie and glasses holding a pool cue" /></div>
+        <figcaption><b>Cousins.</b> From an Unc BoBo live: <b>Yo. Dot</b> on the left in the red beanie, and <b>Rob Villin — “Bubba”</b> — on the right with the pool cue. Family long before there was a label to sign to.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="card">
+    <div class="sec-head">
+      <h2>The $1 Card</h2>
+      <span class="tag">Same Format as The Lost Tapes</span>
+    </div>
+    <div class="split">
+      <div class="cardbox">
+        <img src="assets/card-front.png" alt="Yo. Dot $1 download card front — the Volume One cover on the left, YO. DOT BaR$ and From Milwaukee to Vegas in gold, a green $1 stamp, QR code marked Scan to Play, and the Beagle Boyz Entertainment wordmark" />
+        <div class="meta">
+          <h3>Yo. Dot Gets the Card Too</h3>
+          <p>Built in the exact format of Rob's Lost Tapes cards — his own Volume One cover used whole, with the green $1 stamp. This is the card preview: the card's QR takes fans straight to the music — free to play, no app needed — and the Vol. 10 preview of “4 Tha Ride” is already playing at the top of this page.</p>
+        </div>
+      </div>
+      <div class="soonbox">
+        <span class="tag" style="font-family:'Barlow Condensed',sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:600;font-size:.9rem">The Music</span>
+        <div class="big">4 Tha Ride<br>Vol. 10</div>
+        <p>The debut Yo. Dot record has landed — “4 Tha Ride,” The Lost Tapes Vol. 10, with Rob Villin on it. The preview plays at the top of this page right now — press play.</p>
+        <div class="status">
+          <div><span>Artist</span><span>Yo. Dot BaR$ &amp; Rob T.M.F. Villin</span></div>
+          <div><span>Title</span><span>4 Tha Ride — The Lost Tapes Vol. 10</span></div>
+          <div><span>Status</span><span>Preview Live — Playable Above</span></div>
+          <div><span>Label</span><span>Beagle Boyz Entertainment</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <img class="wordmark" src="assets/wordmark.webp" alt="Beagle Boyz Entertainment wordmark" />
+    <p>Yo. Dot BaR$ — the first signing to Beagle Boyz Entertainment, founded by Rob Villin in Las Vegas. From Milwaukee to Vegas, built through blood.</p>
+    <p class="fine">Beagle Boyz Entertainment · Las Vegas · Record Label</p>
+  </div>
+</footer>
+
+<dialog id="lightbox" aria-label="Cover viewer">
+  <div class="lb">
+    <img id="lb-img" alt="" />
+    <div class="bar">
+      <span class="t" id="lb-title"></span>
+      <button id="lb-prev" type="button">← Prev</button>
+      <button id="lb-next" type="button">Next →</button>
+      <button id="lb-close" type="button">Close</button>
+    </div>
+  </div>
+</dialog>
+
+<script>
+(function(){
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.cover-card'));
+  var dlg = document.getElementById('lightbox');
+  var img = document.getElementById('lb-img');
+  var title = document.getElementById('lb-title');
+  var idx = 0;
+  function show(i){
+    idx = (i + cards.length) % cards.length;
+    var c = cards[idx];
+    img.src = c.getAttribute('data-full');
+    img.alt = c.querySelector('img').alt;
+    title.textContent = c.getAttribute('data-title');
+  }
+  cards.forEach(function(c, i){
+    c.addEventListener('click', function(){ show(i); if (dlg.showModal) dlg.showModal(); });
+  });
+  document.getElementById('lb-close').addEventListener('click', function(){ dlg.close(); });
+  document.getElementById('lb-prev').addEventListener('click', function(){ show(idx - 1); });
+  document.getElementById('lb-next').addEventListener('click', function(){ show(idx + 1); });
+  dlg.addEventListener('click', function(e){ if (e.target === dlg) dlg.close(); });
+  document.addEventListener('keydown', function(e){
+    if (!dlg.open) return;
+    if (e.key === 'ArrowLeft') show(idx - 1);
+    if (e.key === 'ArrowRight') show(idx + 1);
+  });
+})();
+</script>
+<script>
+(function(){
+  var audio = document.getElementById('audio');
+  var btn = document.getElementById('playBtn');
+  var playIcon = document.getElementById('playIcon');
+  var pauseIcon = document.getElementById('pauseIcon');
+  var seek = document.getElementById('seek');
+  var cur = document.getElementById('cur');
+  var dur = document.getElementById('dur');
+  var seeking = false;
+  function fmt(t){
+    if (!isFinite(t) || t < 0) t = 0;
+    var total = Math.round(t);
+    var m = Math.floor(total / 60), s = total % 60;
+    return m + ':' + (s < 10 ? '0' : '') + s;
+  }
+  function setIcon(playing){
+    playIcon.style.display = playing ? 'none' : '';
+    pauseIcon.style.display = playing ? '' : 'none';
+    btn.setAttribute('aria-label', playing ? 'Pause 4 Tha Ride' : 'Play 4 Tha Ride');
+  }
+  btn.addEventListener('click', function(){
+    if (audio.paused) { audio.play(); } else { audio.pause(); }
+  });
+  audio.addEventListener('play', function(){ setIcon(true); });
+  audio.addEventListener('pause', function(){ setIcon(false); });
+  audio.addEventListener('ended', function(){ setIcon(false); seek.value = 0; cur.textContent = '0:00'; });
+  audio.addEventListener('loadedmetadata', function(){ dur.textContent = fmt(audio.duration); });
+  audio.addEventListener('timeupdate', function(){
+    if (!seeking && audio.duration) {
+      seek.value = Math.round((audio.currentTime / audio.duration) * 1000);
+    }
+    cur.textContent = fmt(audio.currentTime);
+  });
+  seek.addEventListener('input', function(){
+    seeking = true;
+    if (audio.duration) cur.textContent = fmt((seek.value / 1000) * audio.duration);
+  });
+  seek.addEventListener('change', function(){
+    if (audio.duration) audio.currentTime = (seek.value / 1000) * audio.duration;
+    seeking = false;
+  });
+})();
+</script>
+<script>
+  /* Yo. Dot page view counter — CounterAPI v2, workspace beagleboyz-losttapes.
+     Counts a view; never blocks the page. */
+  (function () {
+    try {
+      fetch("https://api.counterapi.dev/v2/beagleboyz-losttapes/yo-dot-views/up", { method: "GET", keepalive: true }).catch(function () {});
+    } catch (e) {}
+  })();
+</script>
+</body>
+</html>
